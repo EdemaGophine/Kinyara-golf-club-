@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinyara Golf Club | Golf Hub</title>
+<style>
+:root{--green:#123f32;--green2:#1d624a;--lime:#c8db83;--cream:#f5f4ed;--ink:#17231f;--muted:#718078;--line:#e4e9e3;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--green);color:white;padding:18px clamp(18px,5vw,64px);display:flex;align-items:center;justify-content:space-between;gap:18px;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.02em}.crest{width:42px;height:42px;border:1px solid #9bb99d;border-radius:50%;display:grid;place-items:center;color:var(--lime);font-size:21px}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav button{border:0;background:transparent;color:#dce9df;padding:10px 13px;border-radius:9px;cursor:pointer;font-weight:650}nav button.active,nav button:hover{background:#ffffff1c;color:white}
+main{max-width:1220px;margin:auto;padding:28px clamp(16px,4vw,42px) 60px}
+.hero{background:linear-gradient(115deg,#123f32eF,#123f32a6),url('https://images.unsplash.com/photo- golf-course') center/cover;background-color:#1d624a;color:white;border-radius:22px;padding:36px;min-height:230px;display:flex;align-items:end;justify-content:space-between;gap:24px;overflow:hidden}
+.eyebrow{color:var(--lime);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.06;margin:8px 0 10px;max-width:620px}.hero p{color:#e0ebe2;margin:0;max-width:540px}.hero .date{white-space:nowrap;background:#ffffff18;border:1px solid #ffffff35;padding:12px 16px;border-radius:12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}.stat,.panel,.tile{background:white;border:1px solid var(--line);border-radius:16px;padding:18px}.stat small,.muted{color:var(--muted)}.stat strong{display:block;font-size:28px;margin-top:5px;color:var(--green)}
+.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}.panel h2{font-size:18px;margin:0 0 14px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.link{border:0;background:none;color:var(--green2);font-weight:750;cursor:pointer}
+table{width:100%;border-collapse:collapse;text-align:left}th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}td,th{padding:12px 8px;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}.rank{color:var(--muted);width:34px}.score{font-weight:800;color:var(--green)}
+.pill{display:inline-block;padding:5px 9px;border-radius:30px;background:#edf4e8;color:#326047;font-size:12px;font-weight:750}.event{padding:13px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}.event:last-child{border:0}.event strong{display:block}.event small{color:var(--muted)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btn{background:var(--green2);color:white;border:0;border-radius:10px;padding:11px 16px;font-weight:750;cursor:pointer}.btn.secondary{background:#edf3ed;color:var(--green)}.btn:hover{filter:brightness(1.08)}
+.page{display:none}.page.active{display:block}.page-title{margin:8px 0 20px}.page-title h1{margin:0;font-size:30px;color:var(--green)}.page-title p{margin:4px 0;color:var(--muted)}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}input,select{width:100%;border:1px solid #d7dfd7;border-radius:9px;padding:11px;background:white;font:inherit;color:var(--ink)}.field{margin-bottom:13px}.notice{padding:12px 14px;background:#f2f6e8;border-radius:10px;color:#52613d;margin:14px 0;font-size:13px}
+.empty{padding:28px;text-align:center;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
+@media(max-width:760px){header{align-items:flex-start;flex-direction:column}nav{width:100%;overflow:auto;flex-wrap:nowrap}nav button{white-space:nowrap}.hero{padding:24px;display:block}.hero .date{display:inline-block;margin-top:18px}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}main{padding-top:18px}}
+</style></head>
+<body>
+<header><div class="brand"><div class="crest">K</div><div>KINYARA GOLF CLUB<div style="font-size:10px;color:#bcd1c1;letter-spacing:.18em">GOLF • COMMUNITY • COMPETITION</div></div></div>
+<nav>
+<button class="active" data-page="home">Home</button><button data-page="leaderboard">Leaderboard</button><button data-page="competitions">Competitions</button><button data-page="scores">Enter score</button><button data-page="members">Members</button>
+</nav></header>
+<main>
+<section id="home" class="page active">
+<div class="hero"><div><div class="eyebrow">Welcome to the club</div><h1>Every round tells a story.</h1><p>Your home for Kinyara Golf Club competitions, scores, member updates and the latest club leaderboard.</p><div class="actions"><button class="btn" onclick="showPage('scores')">Enter a score</button><button class="btn secondary" onclick="showPage('competitions')">View competitions</button></div></div><div class="date" id="today"></div></div>
+<div class="stats"><div class="stat"><small>Registered players</small><strong id="memberCount">6</strong></div><div class="stat"><small>Competitions listed</small><strong id="eventCount">3</strong></div><div class="stat"><small>Rounds recorded</small><strong id="roundCount">8</strong></div><div class="stat"><small>Club status</small><strong style="font-size:20px">Ready to play</strong></div></div>
+<div class="grid"><div class="panel"><div class="panel-head"><h2>Latest leaderboard</h2><button class="link" onclick="showPage('leaderboard')">Full leaderboard →</button></div><div id="homeBoard"></div></div><div class="panel"><div class="panel-head"><h2>Upcoming competitions</h2><button class="link" onclick="showPage('competitions')">See all →</button></div><div id="homeEvents"></div></div></div>
+</section>
+<section id="leaderboard" class="page"><div class="page-title"><h1>Club leaderboard</h1><p>Competition standings based on the sample rounds recorded in this demo.</p></div><div class="panel"><div id="fullBoard"></div></div></section>
+<section id="competitions" class="page"><div class="page-title"><h1>Competitions</h1><p>Keep track of club days, monthly mugs and special tournaments.</p></div><div class="panel"><div class="panel-head"><h2>Competition calendar</h2><button class="btn" onclick="addEvent()">＋ Add competition</button></div><div id="eventList"></div></div></section>
+<section id="scores" class="page"><div class="page-title"><h1>Submit a score</h1><p>Record a player's round and update the demo leaderboard.</p></div><div class="panel"><form id="scoreForm"><div class="form-grid"><div class="field"><label for="player">Player name</label><input id="player" required placeholder="e.g. Alex Kato"></div><div class="field"><label for="competition">Competition</label><select id="competition"><option>Monthly Mug</option><option>Turkey Trot</option><option>Club Medal</option><option>Friendly Round</option></select></div><div class="field"><label for="gross">Gross score</label><input id="gross" type="number" min="18" max="180" required placeholder="e.g. 92"></div><div class="field"><label for="handicap">Playing handicap</label><input id="handicap" type="number" min="0" max="54" step="0.1" value="18"></div></div><div class="notice">Demo scoring: net score is calculated as gross score minus playing handicap. Official handicaps and competition results must be verified by the club.</div><button class="btn" type="submit">Save score</button></form><div id="scoreMessage"></div></div></section>
+<section id="members" class="page"><div class="page-title"><h1>Club members</h1><p>Sample member directory for the Kinyara Golf Club demo.</p></div><div class="panel"><div class="panel-head"><h2>Players</h2><button class="btn" onclick="addMember()">＋ Add member</button></div><div id="memberTable"></div></div></section>
+<footer>Kinyara Golf Club • Member & competition hub • Demo version</footer>
+</main>
+<script>
+const players=[
+{name:"James Kato",handicap:12,rounds:2,gross:82,net:70},
+{name:"Sarah Namusoke",handicap:18,rounds:2,gross:90,net:72},
+{name:"Peter Ouma",handicap:9,rounds:1,gross:82,net:73},
+{name:"David Ssemanda",handicap:15,rounds:1,gross:89,net:74},
+{name:"Grace Atim",handicap:22,rounds:1,gross:97,net:75},
+{name:"Michael Lwanga",handicap:10,rounds:1,gross:86,net:76}
+];
+let events=[
+{name:"Monthly Mug",date:"Saturday, 3 January 2027",type:"Club competition",status:"Upcoming"},
+{name:"New Year Medal",date:"Saturday, 10 January 2027",type:"Medal play",status:"Upcoming"},
+{name:"Club Stableford",date:"Saturday, 17 January 2027",type:"Stableford",status:"Upcoming"}
+];
+let rounds=8;
+const $=id=>document.getElementById(id);
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});render()}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function board(){return [...players].sort((a,b)=>a.net-b.net)}
+function table(rows){return `<table><thead><tr><th>#</th><th>Player</th><th>Rounds</th><th>Gross</th><th>Net</th></tr></thead><tbody>${rows.map((p,i)=>`<tr><td class="rank">${i+1}</td><td><strong>${p.name}</strong></td><td>${p.rounds}</td><td>${p.gross}</td><td class="score">${p.net}</td></tr>`).join('')}</tbody></table>`}
+function eventHTML(e){return `<div class="event"><div><strong>${e.name}</strong><small>${e.date} · ${e.type}</small></div><span class="pill">${e.status}</span></div>`}
+function render(){
+$('homeBoard').innerHTML=table(board().slice(0,5));$('fullBoard').innerHTML=table(board());
+$('homeEvents').innerHTML=events.slice(0,3).map(eventHTML).join('');$('eventList').innerHTML=events.map(eventHTML).join('');
+$('memberCount').textContent=players.length;$('eventCount').textContent=events.length;$('roundCount').textContent=rounds;
+$('memberTable').innerHTML=`<table><thead><tr><th>Member</th><th>Handicap (demo)</th><th>Rounds</th></tr></thead><tbody>${players.map(p=>`<tr><td><strong>${p.name}</strong></td><td>${p.handicap}</td><td>${p.rounds}</td></tr>`).join('')}</tbody></table>`;
+}
+$('scoreForm').addEventListener('submit',e=>{e.preventDefault();let name=$('player').value.trim(),gross=Number($('gross').value),hcp=Number($('handicap').value);if(!name||gross<=0)return;let p=players.find(x=>x.name.toLowerCase()===name.toLowerCase());if(!p){p={name,handicap:hcp,rounds:0,gross:999,net:999};players.push(p)}p.handicap=hcp;p.rounds++;p.gross=gross;p.net=Math.round((gross-hcp)*10)/10;rounds++;$('scoreMessage').innerHTML='<div class="notice">Score saved in this browser demo. The leaderboard has been updated.</div>';e.target.reset();$('handicap').value=18;render()});
+function addMember(){let name=prompt('Enter the member name:');if(name&&name.trim()){if(players.some(p=>p.name.toLowerCase()===name.trim().toLowerCase()))return alert('That member is already listed.');players.push({name:name.trim(),handicap:0,rounds:0,gross:'—',net:999});render()}}
+function addEvent(){let name=prompt('Competition name:');if(!name)return;let date=prompt('Date (e.g. Saturday, 24 January 2027):');if(!date)return;events.push({name:name.trim(),date,type:'Club competition',status:'Upcoming'});render()}
+$('today').textContent=new Date().toLocaleDateString('en-UG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+render();
+</script></body></html>
